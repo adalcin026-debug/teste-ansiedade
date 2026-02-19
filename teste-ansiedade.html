@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Teste de Ansiedade</title>
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #e8f0f7, #f5f9fc);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 800px;
+    margin: 40px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.question {
+    margin-bottom: 25px;
+}
+
+.question p {
+    font-weight: bold;
+}
+
+label {
+    display: block;
+    margin: 4px 0;
+    cursor: pointer;
+}
+
+button {
+    display: block;
+    margin: 30px auto;
+    padding: 12px 30px;
+    font-size: 16px;
+    background-color: #2c7be5;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #1a5ec8;
+}
+
+.resultado {
+    margin-top: 40px;
+    padding: 25px;
+    border-radius: 8px;
+    background: #f4f6f9;
+}
+
+.resultado h2 {
+    margin-top: 0;
+}
+
+.baixo { border-left: 6px solid #28a745; }
+.leve { border-left: 6px solid #ffc107; }
+.moderado { border-left: 6px solid #fd7e14; }
+.elevado { border-left: 6px solid #dc3545; }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Teste de Ansiedade</h1>
+
+<form id="quizForm"></form>
+
+<button onclick="calcularResultado()">Ver Resultado</button>
+
+<div id="resultado"></div>
+
+</div>
+
+<script>
+
+const perguntas = [
+"Sua mente parece estar sempre pensando no que pode dar errado?",
+"Mesmo quando tudo está bem, você sente que algo pode sair do controle?",
+"Você sente dificuldade real de parar de se preocupar?",
+"Seu corpo costuma ficar tenso sem motivo claro?",
+"Você se sente mentalmente cansado(a) mesmo sem esforço físico intenso?",
+"Já aconteceu de sua mente travar por excesso de preocupação?",
+"Pequenas situações do dia a dia costumam te deixar irritado(a)?",
+"Você tem dificuldade para relaxar ou dormir porque sua mente não desacelera?",
+"Você já sentiu medo intenso surgindo de repente?",
+"Seu coração já disparou acompanhado de sensação de perigo?",
+"Já sentiu falta de ar inesperada?",
+"Já sentiu tontura ou medo de desmaiar durante ansiedade?",
+"Já teve medo de perder o controle durante uma crise?",
+"Já sentiu medo de morrer durante um episódio?",
+"Depois de uma crise, você passou a temer que ela aconteça novamente?",
+"Você evita lugares ou situações por medo de sentir ansiedade?",
+"Antes de compromissos comuns, imagina que algo pode dar errado?",
+"Sua ansiedade já prejudicou seu desempenho?",
+"Você já deixou de sair por receio de passar mal?",
+"Você sente que vive constantemente em estado de alerta?"
+];
+
+const opcoes = [
+{texto:"Nunca", valor:0},
+{texto:"Raramente", valor:1},
+{texto:"Às vezes", valor:2},
+{texto:"Frequentemente", valor:3},
+{texto:"Quase sempre", valor:4}
+];
+
+const form = document.getElementById("quizForm");
+
+perguntas.forEach((pergunta, index) => {
+    const div = document.createElement("div");
+    div.classList.add("question");
+
+    div.innerHTML = `<p>${index+1}. ${pergunta}</p>`;
+
+    opcoes.forEach(opcao => {
+        div.innerHTML += `
+        <label>
+        <input type="radio" name="q${index}" value="${opcao.valor}" required>
+        ${opcao.texto}
+        </label>`;
+    });
+
+    form.appendChild(div);
+});
+
+function calcularResultado() {
+
+    const respostas = document.querySelectorAll("input[type='radio']:checked");
+
+    if(respostas.length < 20){
+        alert("Responda todas as perguntas.");
+        return;
+    }
+
+    let total = 0;
+    respostas.forEach(r => total += parseInt(r.value));
+
+    let nivel = "";
+    let texto = "";
+    let classe = "";
+
+    if(total <= 20){
+        nivel = "Baixo";
+        classe = "baixo";
+        texto = `Seu resultado indica ansiedade em nível baixo, sugerindo que seu funcionamento emocional está dentro de uma faixa adaptativa. Embora possam existir momentos pontuais de preocupação ou tensão, a ativação ansiosa parece proporcional às situações vivenciadas e não demonstra impacto significativo na sua rotina.
+
+Pessoas nesse nível costumam apresentar boa capacidade de recuperação após situações estressoras e mantêm preservação funcional nas atividades do dia a dia. A ansiedade, nesse contexto, cumpre papel protetivo natural do organismo.
+
+Para manter esse equilíbrio, recomenda-se preservar hábitos reguladores como rotina de sono consistente, pausas estratégicas ao longo do dia e prática ocasional de respiração consciente em momentos de tensão.
+
+Esta avaliação possui caráter informativo e não substitui diagnóstico psicológico ou psiquiátrico. Em caso de desconforto persistente ou dúvidas sobre seu bem-estar emocional, recomenda-se buscar orientação de profissional qualificado.`;
+    } 
+    else if(total <= 40){
+        nivel = "Leve";
+        classe = "leve";
+        texto = `Seu resultado indica ansiedade em nível leve, sugerindo presença recorrente de preocupações, tensão mental ou leve dificuldade de relaxamento. Ainda há preservação funcional, porém já podem existir sinais iniciais de sobrecarga cognitiva em períodos de maior estresse.
+
+Nesse padrão, é comum a presença de pensamentos antecipatórios e leve inquietação corporal. Embora ainda não haja prejuízo significativo, o padrão pode se intensificar caso não haja manejo adequado.
+
+Estratégias como respiração diafragmática estruturada, registro de pensamentos automáticos e organização de rotina podem contribuir significativamente para reduzir a ativação emocional e prevenir agravamentos.
+
+Este teste é informativo e não substitui avaliação psicológica ou psiquiátrica. Caso a ansiedade esteja aumentando ou começando a interferir na sua qualidade de vida, recomenda-se procurar acompanhamento profissional qualificado.`;
+    }
+    else if(total <= 60){
+        nivel = "Moderado";
+        classe = "moderado";
+        texto = `Seu resultado indica ansiedade em nível moderado, sugerindo presença consistente de preocupações frequentes, estado de alerta elevado e possível impacto na qualidade do sono, concentração ou energia diária.
+
+Pessoas nesse nível frequentemente relatam mente acelerada, antecipação constante de cenários negativos e dificuldade real de relaxamento. Já pode existir interferência parcial nas atividades rotineiras, especialmente em períodos de maior pressão.
+
+Intervenções estruturadas como reestruturação cognitiva, exposição gradual a situações evitadas e técnicas de regulação fisiológica tendem a ser especialmente eficazes nessa fase, auxiliando na redução da intensidade da ativação emocional.
+
+Esta avaliação possui caráter informativo e não substitui diagnóstico psicológico ou psiquiátrico. Caso os sintomas estejam causando sofrimento significativo ou prejuízo funcional, recomenda-se buscar orientação de profissional qualificado para avaliação individualizada.`;
+    }
+    else {
+        nivel = "Elevado";
+        classe = "elevado";
+        texto = `Seu resultado indica ansiedade em nível elevado, sugerindo sofrimento emocional relevante e possível impacto significativo na sua rotina, relações interpessoais ou desempenho profissional.
+
+Nesse padrão, pode haver estado constante de alerta, sintomas físicos intensos, medo recorrente de perda de controle e tendência à evitação de situações percebidas como ameaçadoras. A ativação fisiológica tende a permanecer alta por períodos prolongados, dificultando relaxamento e recuperação emocional.
+
+Técnicas como respiração estruturada e relaxamento muscular podem oferecer alívio temporário, porém níveis elevados geralmente demandam acompanhamento profissional estruturado para intervenção adequada e segura.
+
+Este teste é apenas informativo e não substitui avaliação psicológica ou psiquiátrica. Diante de resultados elevados, é fortemente recomendado buscar orientação de profissional qualificado para análise clínica detalhada.`;
+    }
+
+    document.getElementById("resultado").innerHTML = `
+    <div class="resultado ${classe}">
+    <h2>Resultado</h2>
+    <p><strong>Pontuação:</strong> ${total} / 80</p>
+    <p><strong>Nível:</strong> ${nivel}</p>
+    <p style="white-space: pre-line;">${texto}</p>
+    </div>
+    `;
+}
+
+</script>
+
+</body>
+</html>
